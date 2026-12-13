@@ -1,8 +1,13 @@
-// Pump.fun Paper Sprint entry: selective momentum on the house replay template.
-// The grader runs `node /bot/main.ts`; the strategy lives in strategy.ts and the SDK shim is
-// the kit's sdk/ts/makefun-bot.ts, vendored byte for byte under vendor/.
+// Pump.fun Paper Sprint v2 entry: a completion-ride bot with anticipatory exits (see strategy.ts).
+// Runs on the house replay protocol agent-fun/replay/v2 via the vendored shim.
 
 import { runBot } from './vendor/makefun-bot.ts';
-import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
+import { Strategy } from './strategy.ts';
 
-await runBot(createStrategy(DEFAULT_PARAMS));
+const strategy = new Strategy();
+
+await runBot({
+  onBatch(state, batch) {
+    return strategy.onBatch(state, batch);
+  },
+});
